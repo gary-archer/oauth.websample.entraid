@@ -1,5 +1,5 @@
-import {fetch, RequestInit} from 'undici';
-import {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
+import {fetch, type RequestInit} from 'undici';
+import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {HttpProxy} from '../../utilities/httpProxy.js';
 import {ErrorFactory} from '../errors/errorFactory.js';
 

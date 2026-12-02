@@ -1,4 +1,4 @@
-import {Request} from 'express';
+import type {Request} from 'express';
 
 /*
  * A simple class to read the access token from the request
