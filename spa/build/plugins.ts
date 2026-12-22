@@ -26,7 +26,7 @@ export function buildCss(isDevelopment: boolean): Plugin {
                 }
 
                 const result = await postcss(plugins).process(code, { from: id });
-                
+
                 // In development mode, rebuild app.css after changes to JavaScript code that uses tailwind CSS classes
                 if (isDevelopment) {
 
@@ -44,6 +44,7 @@ export function buildCss(isDevelopment: boolean): Plugin {
                     source: result.css,
                 });
 
+                // Return an empty module to prevent CSS being added to JavaScript bundles
                 return 'export {}';
             },
         },
