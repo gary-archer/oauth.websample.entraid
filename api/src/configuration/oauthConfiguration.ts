@@ -11,6 +11,5 @@ export interface OAuthConfiguration {
     audience: string;
     algorithm: string;
     scope: string;
-    claimsCacheTimeToLiveMinutes: number;
     graphClient: OAuthClientConfiguration;
 }

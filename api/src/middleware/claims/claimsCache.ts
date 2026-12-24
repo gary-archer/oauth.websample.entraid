@@ -1,5 +1,4 @@
 import NodeCache from 'node-cache';
-import type {OAuthConfiguration} from '../../configuration/oauthConfiguration.js';
 import {ExtraClaims} from './extraClaims.js';
 
 /*
@@ -13,10 +12,10 @@ export class ClaimsCache {
     /*
      * Create the cache at application startup
      */
-    public constructor(configuration: OAuthConfiguration) {
+    public constructor() {
 
-        // Create the cache and set a default time to live in seconds
-        this.defaultTimeToLiveSeconds = configuration.claimsCacheTimeToLiveMinutes * 60;
+        // Create the cache and set a default time to live of 15 minutes
+        this.defaultTimeToLiveSeconds = 15 * 60;
         this.cache = new NodeCache({
             stdTTL: this.defaultTimeToLiveSeconds,
         });

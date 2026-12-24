@@ -35,7 +35,7 @@ export class ApiController {
         this.configuration = configuration;
         this.httpProxy = new HttpProxy(this.configuration);
         this.jwksRetriever = new JwksRetriever(this.configuration.oauth, this.httpProxy);
-        this.claimsCache = new ClaimsCache(this.configuration.oauth);
+        this.claimsCache = new ClaimsCache();
         this.setupCallbacks();
     }
 
