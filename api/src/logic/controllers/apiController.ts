@@ -126,10 +126,7 @@ export class ApiController {
     /*
      * Handle requests to routes that do not exist, by logging the error and returning a client response
      */
-    public onRequestNotFound(
-        request: Request,
-        response: Response,
-        _next: NextFunction): void {
+    public onRequestNotFound(_request: Request, response: Response, _next: NextFunction): void {
 
         const clientError = ErrorFactory.fromRequestNotFound();
         ExceptionHandler.handleError(clientError, response);
@@ -141,7 +138,7 @@ export class ApiController {
      */
     public onException(
         unhandledException: any,
-        request: Request,
+        _request: Request,
         response: Response,
         _next: NextFunction): void {
 
