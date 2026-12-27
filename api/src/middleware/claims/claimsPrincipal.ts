@@ -8,11 +8,11 @@ import {ExtraAuthorizationData} from './extraAuthorizationData.js';
 export class ClaimsPrincipal {
 
     private jwtClaims: JWTPayload;
-    private extraClaims: ExtraAuthorizationData;
+    private extraData: ExtraAuthorizationData;
 
-    public constructor(jwtClaims: JWTPayload, extraClaims: ExtraAuthorizationData) {
+    public constructor(jwtClaims: JWTPayload, extraData: ExtraAuthorizationData) {
         this.jwtClaims = jwtClaims;
-        this.extraClaims = extraClaims;
+        this.extraData = extraData;
     }
 
     public getJwt(): JWTPayload {
@@ -20,6 +20,6 @@ export class ClaimsPrincipal {
     }
 
     public getExtraData(): ExtraAuthorizationData {
-        return this.extraClaims;
+        return this.extraData;
     }
 }
