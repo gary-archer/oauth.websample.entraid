@@ -19,8 +19,8 @@ export class UserInfoService {
     public getApiUserInfo(claims: ClaimsPrincipal): any {
 
         return {
-            title: claims.getExtra().title,
-            regions: claims.getExtra().regions,
+            title: claims.getExtraData().title,
+            regions: claims.getExtraData().regions,
         };
     }
 }

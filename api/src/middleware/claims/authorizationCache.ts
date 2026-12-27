@@ -1,10 +1,10 @@
 import NodeCache from 'node-cache';
-import {ExtraClaims} from './extraClaims.js';
+import {ExtraAuthorizationData} from './extraAuthorizationData.js';
 
 /*
- * A simple in memory claims cache for our API
+ * An in memory cache for extra authorization values, e.g. from secondary user records
  */
-export class ClaimsCache {
+export class AuthorizationCache {
 
     private readonly cache: NodeCache;
     private readonly defaultTimeToLiveSeconds: number;
@@ -27,12 +27,12 @@ export class ClaimsCache {
     }
 
     /*
-     * Get claims from the cache or return null if not found
+     * Get values from the cache or return null if not found
      */
-    public getExtraUserClaims(accessTokenHash: string): ExtraClaims | null {
+    public getUserAttributes(accessTokenHash: string): ExtraAuthorizationData | null {
 
         // Get the token hash and see if it exists in the cache
-        const claims = this.cache.get<ExtraClaims>(accessTokenHash);
+        const claims = this.cache.get<ExtraAuthorizationData>(accessTokenHash);
         if (!claims) {
             return null;
         }
@@ -45,7 +45,7 @@ export class ClaimsCache {
     /*
      * Add claims to the cache until the token's time to live
      */
-    public setExtraUserClaims(accessTokenHash: string, claims: ExtraClaims, expiry: number): void {
+    public setUserAttributes(accessTokenHash: string, claims: ExtraAuthorizationData, expiry: number): void {
 
         // Use the exp field returned from the token to work out the expiry time
         const epochSeconds = Math.floor((new Date() as any) / 1000);

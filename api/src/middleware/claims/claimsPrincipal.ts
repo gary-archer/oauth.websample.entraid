@@ -1,5 +1,5 @@
 import type {JWTPayload} from 'jose';
-import {ExtraClaims} from './extraClaims.js';
+import {ExtraAuthorizationData} from './extraAuthorizationData.js';
 
 /*
  * Contains JWT claims from the access token and extra values from a secondary user record
@@ -8,9 +8,9 @@ import {ExtraClaims} from './extraClaims.js';
 export class ClaimsPrincipal {
 
     private jwtClaims: JWTPayload;
-    private extraClaims: ExtraClaims;
+    private extraClaims: ExtraAuthorizationData;
 
-    public constructor(jwtClaims: JWTPayload, extraClaims: ExtraClaims) {
+    public constructor(jwtClaims: JWTPayload, extraClaims: ExtraAuthorizationData) {
         this.jwtClaims = jwtClaims;
         this.extraClaims = extraClaims;
     }
@@ -19,7 +19,7 @@ export class ClaimsPrincipal {
         return this.jwtClaims;
     }
 
-    public getExtra(): ExtraClaims {
+    public getExtraData(): ExtraAuthorizationData {
         return this.extraClaims;
     }
 }

@@ -1,12 +1,11 @@
 import type {NextFunction, Request, Response} from 'express';
-import onHeaders from 'on-headers';
 import type {Configuration} from '../../configuration/configuration.js';
 import {CompanyRepository} from '../../logic/repositories/companyRepository.js';
 import {CompanyService} from '../../logic/services/companyService.js';
 import {UserInfoService} from '../../logic/services/userInfoService.js';
-import {ClaimsCache} from '../../middleware/claims/claimsCache.js';
+import {AuthorizationCache} from '../../middleware/claims/authorizationCache.js';
 import {ClaimsPrincipal} from '../../middleware/claims/claimsPrincipal.js';
-import {ExtraClaimsProvider} from '../../middleware/claims/extraClaimsProvider.js';
+import {ExtraAuthorizationDataProvider} from '../../middleware/claims/extraAuthorizationDataProvider.js'
 import {ClientError} from '../../middleware/errors/clientError.js';
 import {ErrorCodes} from '../../middleware/errors/errorCodes.js';
 import {ErrorFactory} from '../../middleware/errors/errorFactory.js';
@@ -27,7 +26,7 @@ export class ApiController {
 
     private readonly configuration: Configuration;
     private readonly jwksRetriever: JwksRetriever;
-    private readonly claimsCache: ClaimsCache;
+    private readonly authorizationCache: AuthorizationCache;
     private readonly httpProxy: HttpProxy;
 
     public constructor(configuration: Configuration) {
@@ -35,7 +34,7 @@ export class ApiController {
         this.configuration = configuration;
         this.httpProxy = new HttpProxy(this.configuration);
         this.jwksRetriever = new JwksRetriever(this.configuration.oauth, this.httpProxy);
-        this.claimsCache = new ClaimsCache();
+        this.authorizationCache = new AuthorizationCache();
         this.setupCallbacks();
     }
 
@@ -46,8 +45,8 @@ export class ApiController {
 
         // Create authorization related classes on every API request
         const accessTokenValidator = new AccessTokenValidator(this.configuration.oauth, this.jwksRetriever);
-        const extraClaimsProvider = new ExtraClaimsProvider();
-        const filter = new OAuthFilter(this.claimsCache, accessTokenValidator, extraClaimsProvider);
+        const authorizationDataProvider = new ExtraAuthorizationDataProvider();
+        const filter = new OAuthFilter(this.authorizationCache, accessTokenValidator, authorizationDataProvider);
 
         // Call the filter to do the work
         const claims = await filter.authorizeRequestAndGetClaims(request);
@@ -75,7 +74,7 @@ export class ApiController {
     /*
      * Return API user info, with user attributes stored in the API's own data
      */
-    public async getApiUserInfo(request: Request, response: Response): Promise<void> {
+    public async getApiUserInfo(_request: Request, response: Response): Promise<void> {
 
         // Create a user service and ask it for the user info
         const claims = this.getClaims(response);
@@ -87,7 +86,7 @@ export class ApiController {
     /*
      * Return a list of companies
      */
-    public async getCompanyList(request: Request, response: Response): Promise<void> {
+    public async getCompanyList(_request: Request, response: Response): Promise<void> {
 
         // Create the service instance and its dependencies on every API request
         const claims = this.getClaims(response);
@@ -122,18 +121,6 @@ export class ApiController {
 
         const result = await service.getCompanyTransactions(id);
         ResponseWriter.writeSuccessResponse(response, 200, result);
-    }
-
-    /*
-     * Remove the ETag header from API responses
-     */
-    public onWriteHeaders(
-        request: Request,
-        response: Response,
-        next: NextFunction): void {
-
-        onHeaders(response, () => response.removeHeader('ETag'));
-        next();
     }
 
     /*

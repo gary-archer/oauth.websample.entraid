@@ -1,11 +1,10 @@
 import {createHash} from 'crypto';
 import type {Request} from 'express';
-import {ClaimsCache} from '../claims/claimsCache.js';
+import {AuthorizationCache} from '../claims/authorizationCache.js';
 import {ClaimsPrincipal} from '../claims/claimsPrincipal.js';
-import {ExtraClaimsProvider} from '../claims/extraClaimsProvider.js';
+import {ExtraAuthorizationDataProvider} from '../claims/extraAuthorizationDataProvider.js';
 import {ClientError} from '../errors/clientError.js';
 import {AccessTokenValidator} from './accessTokenValidator.js';
-import {BearerToken} from './bearerToken.js';
 
 /*
  * The entry point for the processing to validate tokens and look up claims
@@ -13,48 +12,62 @@ import {BearerToken} from './bearerToken.js';
  */
 export class OAuthFilter {
 
-    private readonly cache: ClaimsCache;
+    private readonly cache: AuthorizationCache;
     private readonly accessTokenValidator: AccessTokenValidator;
-    private readonly extraClaimsProvider: ExtraClaimsProvider;
+    private readonly authorizationDataProvider: ExtraAuthorizationDataProvider;
 
     public constructor(
-        cache: ClaimsCache,
+        cache: AuthorizationCache,
         accessTokenValidator: AccessTokenValidator,
-        extraClaimsProvider: ExtraClaimsProvider) {
+        authorizationDataProvider: ExtraAuthorizationDataProvider) {
 
         this.cache = cache;
         this.accessTokenValidator = accessTokenValidator;
-        this.extraClaimsProvider = extraClaimsProvider;
+        this.authorizationDataProvider = authorizationDataProvider;
     }
 
     /*
-     * Authorize a request and return claims on success, which can then be injected into business logic
+     * Authorize a request and set up the claims principal, including domain specific claims
      */
     public async authorizeRequestAndGetClaims(request: Request): Promise<ClaimsPrincipal> {
 
         // First read the access token
-        const accessToken = BearerToken.read(request);
+        const accessToken = this.readAccessToken(request);
         if (!accessToken) {
             throw ClientError.create401('No access token was supplied in the bearer header');
         }
 
         // On every API request we validate the JWT, in a zero trust manner
-        const tokenClaims = await this.accessTokenValidator.validateAccessToken(accessToken);
+        const tokenClaims = await this.accessTokenValidator.execute(accessToken);
 
-        // Return cached claims immediately if found
+        // Look up cached authorization values
         const accessTokenHash = createHash('sha256').update(accessToken).digest('hex');
-        let extraClaims = this.cache.getExtraUserClaims(accessTokenHash);
-        if (extraClaims) {
-            return new ClaimsPrincipal(tokenClaims, extraClaims);
+        let extraData = this.cache.getUserAttributes(accessTokenHash);
+        if (extraData) {
+            return new ClaimsPrincipal(tokenClaims, extraData);
         }
 
-        // Look up extra claims not in the JWT access token when the token is first received
-        extraClaims = await this.extraClaimsProvider.lookupExtraClaims(tokenClaims);
+        // On the first request with a particular access token, look up extra authorization values
+        extraData = await this.authorizationDataProvider.get(tokenClaims);
+        this.cache.setUserAttributes(accessTokenHash, extraData, tokenClaims.exp || 0);
 
-        // Cache the extra claims for subsequent requests with the same access token
-        this.cache.setExtraUserClaims(accessTokenHash, extraClaims, tokenClaims.exp || 0);
+        // Return a useful claims principal for the API's authorization logic
+        return new ClaimsPrincipal(tokenClaims, extraData);
+    }
 
-        // Return the final claims used by the API's authorization logic
-        return new ClaimsPrincipal(tokenClaims, extraClaims);
+    /*
+     * Try to read the token from the authorization header
+     */
+    private readAccessToken(request: Request): string | null {
+
+        const authorizationHeader = request.header('authorization');
+        if (authorizationHeader) {
+            const parts = authorizationHeader.split(' ');
+            if (parts.length === 2 && parts[0].toLowerCase() === 'bearer') {
+                return parts[1];
+            }
+        }
+
+        return null;
     }
 }
