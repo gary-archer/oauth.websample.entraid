@@ -20,14 +20,6 @@ The SPA is a simple UI with some basic navigation between views, to render ficti
 
 ![SPA Views](./images/views.png)
 
-## Prerequisites
-
-See the [Entra ID SPA and API Setup](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-active-directory-setup.mdx) for the Microsoft online configuration details.\
-You could configure all of the settings and then update these configuration files to point to your own Entra ID tenant:
-
-- spa/spa.config.json
-- api/api.config.json
-
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
@@ -83,7 +75,8 @@ The system browser runs at *https://www.authsamples-dev.com* and I can sign in w
 
 ## Further Information
 
-* See the [Entra ID SPA and API OAuth Flow](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-ad-troubleshooting.mdx) page to understand some finer details.
+* See the [Entra ID SPA and API Setup](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-active-directory-setup.mdx) for the Microsoft online configuration details.  
+* See the [Entra ID SPA and API OAuth Flow](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-ad-troubleshooting.mdx) page to understand some finer details.  
 
 ## Programming Languages
 
