@@ -63,7 +63,7 @@ server.listen(port, () => {
 function setSecurityHeaders(_request: Request, response: Response, next: NextFunction): any {
 
     const authorizationServerHost = 'https://login.microsoftonline.com';
-    const apiHost = 'https://api.authsamples-dev.com:446';
+    const apiHost = 'https://api.authsamples-dev.com:444';
 
     const trustedHosts = [
         authorizationServerHost,
