@@ -80,5 +80,5 @@ The system browser runs at *https://www.authsamples-dev.com* and I can sign in w
 
 ## Further Information
 
-- See the [Entra ID SPA](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-active-directory-setup.mdx) post for the Entra ID integration details.  
+- The [Entra ID SPA](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-active-directory-setup.mdx) posts explain the setup and OAuth integration.  
 - The [Final React SPA](https://github.com/gary-archer/oauth.websample.final) code sample shows how to security harden the SPA.
