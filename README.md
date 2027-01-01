@@ -73,6 +73,14 @@ The script also runs an API gateway that exposes the API at *https://api.authsam
 
 The system browser runs at *https://www.authsamples-dev.com* and I can sign in with my Entra ID accounts. 
 
+### Free Resources
+
+Run the following script to free resources after testing:
+
+```bash
+./teardown.sh
+```
+
 ## Programming Languages
 
 - The SPA and its views use vanilla TypeScript.
