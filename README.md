@@ -7,8 +7,8 @@
 
 ## Overview
 
-An OAuth code sample that adapts the [updated SPA and API code sample](https://github.com/gary-archer/oauth.websample2) to use Microsoft Entra ID.\
-The goal is to demonstrate code portability, where these features work the same regardless of the authorization server:
+An OAuth code sample that ports the [Updated SPA](https://github.com/gary-archer/oauth.websample2) to Microsoft Entra ID.  
+The goal is to demonstrate code portability, where these features work the same regardless of the authorization server:  
 
 - The SPA uses the code flow with a complete application lifecycle.
 - The API combines claims-based authorization with finer-grained business permissions.
@@ -23,7 +23,7 @@ The SPA is a simple UI with some basic navigation between views, to render ficti
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The SPA uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.  
+The SPA uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-domain-setup.mdx) on a local computer.  
 
 ### Prerequisites
 
@@ -73,26 +73,12 @@ The script also runs an API gateway that exposes the API at *https://api.authsam
 
 The system browser runs at *https://www.authsamples-dev.com* and I can sign in with my Entra ID accounts. 
 
-## Further Information
-
-* See the [Entra ID SPA and API Setup](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-active-directory-setup.mdx) for the Microsoft online configuration details.  
-* See the [Entra ID SPA and API OAuth Flow](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-ad-troubleshooting.mdx) page to understand some finer details.  
-
 ## Programming Languages
 
-* The SPA and its views use plain TypeScript code.
+* The SPA and its views use vanilla TypeScript.
 * The API uses Node.js and TypeScript.
 
-## Infrastructure
+## Further Information
 
-* Express is used as the HTTP server for the secured API and to serve the SPA's static content.
-* Apache APISIX exposes the API at an HTTPS URL during development.
-* The SPA uses the [oidc-client-ts](https://github.com/authts/oidc-client-ts) library to implement OpenID Connect.
-* The API uses the [jose](https://github.com/panva/jose) library to validate JWT access tokens.
-* Microsoft Entra ID is the default authorization server for the SPA and API.
-
-## Limitations
-
-- The SPA uses tokens in the browser, which is against 2021 security best practices.
-- The SPA uses the original iframe-based silent token renewal which has some usability problems.
-- The [Final SPA Code Sample](https://github.com/gary-archer/oauth.websample.final) solves these problems.
+* See the [Entra ID SPA](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/azure-active-directory-setup.mdx) post for the Entra ID integration details.  
+- The [Final React SPA](https://github.com/gary-archer/oauth.websample.final) code sample shows how to security harden the SPA.
